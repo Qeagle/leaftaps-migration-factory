@@ -1,0 +1,53 @@
+# Combined browser+API flow tests run serially (single worker) — they exercise
+# both layers together and are the least safe to parallelize with shard-level
+# resource contention on a shared runner.
+parameters:
+  - name: nodeVersion
+    type: string
+    default: '20.x'
+  - name: npmAuthenticate
+    type: boolean
+    default: false
+  - name: browsers
+    type: string
+    default: 'chromium msedge'
+  - name: testCommand
+    type: string
+    default: 'npm run test:flows -- --workers=1'
+
+jobs:
+  - job: Flows
+    displayName: Combined flow tests (serial)
+    pool:
+      vmImage: ubuntu-latest
+    steps:
+      - template: steps/setup.yml
+        parameters:
+          nodeVersion: ${{ parameters.nodeVersion }}
+          npmAuthenticate: ${{ parameters.npmAuthenticate }}
+          browsers: ${{ parameters.browsers }}
+
+      - script: ${{ parameters.testCommand }}
+        displayName: Run flow tests
+
+      - task: PublishPipelineArtifact@1
+        condition: always()
+        displayName: Publish run artifacts (.artifacts, incl. per-worker ledgers/outbox)
+        inputs:
+          targetPath: '.artifacts'
+          artifact: 'artifacts-flows-$(System.JobId)'
+
+      - task: PublishPipelineArtifact@1
+        condition: always()
+        displayName: Publish Cucumber report
+        continueOnError: true
+        inputs:
+          targetPath: 'cucumber-report'
+          artifact: 'cucumber-report-flows-$(System.JobId)'
+
+      - task: PublishPipelineArtifact@1
+        condition: always()
+        displayName: Publish blob report
+        inputs:
+          targetPath: 'blob-report'
+          artifact: 'blob-report-flows-$(System.JobId)'

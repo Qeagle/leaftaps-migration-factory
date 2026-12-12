@@ -1,0 +1,22 @@
+node_modules/
+dist/
+
+# Build/verification artifacts
+.artifacts/
+playwright-report/
+blob-report/
+test-results/
+cucumber-report/
+
+# playwright-bdd output (generated from features/ by `npx bddgen`)
+.features-gen/
+
+# Secrets
+.env
+.env.local
+
+# Emergency/debug auth state only — normal worker auth stays in memory
+.auth/
+
+*.log
+.DS_Store

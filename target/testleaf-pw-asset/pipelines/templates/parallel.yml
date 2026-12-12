@@ -1,0 +1,59 @@
+# Web (all browsers) and API tests run in parallel matrix legs — independent,
+# no shared state, safe to run concurrently.
+parameters:
+  - name: nodeVersion
+    type: string
+    default: '20.x'
+  - name: npmAuthenticate
+    type: boolean
+    default: false
+  - name: browsers
+    type: string
+    default: 'chromium msedge'
+  - name: matrix
+    displayName: Matrix legs, each with a testCommand variable
+    type: object
+    default:
+      web:
+        testCommand: 'npm run test:web'
+      api:
+        testCommand: 'npm run test:api'
+
+jobs:
+  - job: WebAndApi
+    displayName: Web + API tests
+    pool:
+      vmImage: ubuntu-latest
+    strategy:
+      matrix: ${{ parameters.matrix }}
+    steps:
+      - template: steps/setup.yml
+        parameters:
+          nodeVersion: ${{ parameters.nodeVersion }}
+          npmAuthenticate: ${{ parameters.npmAuthenticate }}
+          browsers: ${{ parameters.browsers }}
+
+      - script: $(testCommand)
+        displayName: Run tests
+
+      - task: PublishPipelineArtifact@1
+        condition: always()
+        displayName: Publish run artifacts (.artifacts, incl. per-worker ledgers/outbox)
+        inputs:
+          targetPath: '.artifacts'
+          artifact: 'artifacts-$(Agent.JobName)-$(System.JobId)'
+
+      - task: PublishPipelineArtifact@1
+        condition: always()
+        displayName: Publish Cucumber report
+        continueOnError: true
+        inputs:
+          targetPath: 'cucumber-report'
+          artifact: 'cucumber-report-$(Agent.JobName)-$(System.JobId)'
+
+      - task: PublishPipelineArtifact@1
+        condition: always()
+        displayName: Publish blob report
+        inputs:
+          targetPath: 'blob-report'
+          artifact: 'blob-report-$(Agent.JobName)-$(System.JobId)'

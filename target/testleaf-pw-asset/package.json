@@ -1,0 +1,98 @@
+{
+  "name": "@testleaf/pw-asset",
+  "version": "1.0.0",
+  "description": "Reusable Playwright + BDD (playwright-bdd) automation asset: core helpers, base fixtures, config builders, reporting and tooling shared by consumption projects.",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=20"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "pw-asset": "dist/cli/index.js"
+  },
+  "files": [
+    "dist",
+    "tsconfig.base.json",
+    "eslint.base.mjs",
+    "pipelines",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./config": {
+      "types": "./dist/config/index.d.ts",
+      "default": "./dist/config/index.js"
+    },
+    "./fixtures": {
+      "types": "./dist/fixtures/index.d.ts",
+      "default": "./dist/fixtures/index.js"
+    },
+    "./reporter": {
+      "types": "./dist/reporter.d.ts",
+      "default": "./dist/reporter.js"
+    },
+    "./reporting": {
+      "types": "./dist/reporting/index.d.ts",
+      "default": "./dist/reporting/index.js"
+    },
+    "./tools": {
+      "types": "./dist/tools/index.d.ts",
+      "default": "./dist/tools/index.js"
+    },
+    "./eslint": "./eslint.base.mjs",
+    "./tsconfig.base.json": "./tsconfig.base.json",
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "registry": "https://pkgs.dev.azure.com/TODO-ORG/TODO-PROJECT/_packaging/TODO-FEED/npm/registry/"
+  },
+  "scripts": {
+    "clean": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
+    "build": "npm run clean && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "test:unit": "node --import tsx --test verification/unit/*.test.ts",
+    "test:integration": "node --import tsx --test verification/integration/*.test.ts",
+    "verify": "npm run lint && npm run typecheck && npm run test:unit && npm run test:integration",
+    "prepack": "npm run build",
+    "pack:consumer": "npm pack --pack-destination ../leaftaps-pw-framework/vendor"
+  },
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "zod": "^4.6.1"
+  },
+  "peerDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.63.0",
+    "eslint": "^10.10.0",
+    "playwright-bdd": "^9.2.1",
+    "typescript-eslint": "^8.70.0"
+  },
+  "peerDependenciesMeta": {
+    "@eslint/js": {
+      "optional": true
+    },
+    "eslint": {
+      "optional": true
+    },
+    "typescript-eslint": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.63.0",
+    "@types/node": "^22.20.2",
+    "eslint": "^10.10.0",
+    "playwright-bdd": "^9.2.1",
+    "tsx": "^4.23.13",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.70.0"
+  }
+}

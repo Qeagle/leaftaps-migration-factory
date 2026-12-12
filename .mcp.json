@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "migration-factory": {
+      "command": "mcp-workspace/mcp-server/node_modules/.bin/tsx",
+      "args": ["mcp-workspace/mcp-server/src/index.ts"],
+      "env": {
+        "LEGACY_DIR": "legacy",
+        "TARGET_DIR": "target/leaftaps-pw-framework"
+      }
+    }
+  }
+}

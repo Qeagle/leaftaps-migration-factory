@@ -1,0 +1,33 @@
+# Shared job setup for consumption projects: Node, optional Azure Artifacts
+# auth (for @testleaf/* packages), clean install, optional browser install.
+parameters:
+  - name: nodeVersion
+    type: string
+    default: '20.x'
+  - name: npmAuthenticate
+    displayName: Authenticate to the Azure Artifacts feed in .npmrc
+    type: boolean
+    default: false
+  - name: browsers
+    displayName: Browsers to install ('' to skip)
+    type: string
+    default: 'chromium msedge'
+
+steps:
+  - task: NodeTool@0
+    inputs:
+      versionSpec: ${{ parameters.nodeVersion }}
+    displayName: Use Node.js ${{ parameters.nodeVersion }}
+
+  - ${{ if parameters.npmAuthenticate }}:
+      - task: npmAuthenticate@0
+        displayName: Authenticate to Azure Artifacts feed
+        inputs:
+          workingFile: .npmrc
+
+  - script: npm ci
+    displayName: Install dependencies
+
+  - ${{ if ne(parameters.browsers, '') }}:
+      - script: npx playwright install --with-deps ${{ parameters.browsers }}
+        displayName: Install browsers

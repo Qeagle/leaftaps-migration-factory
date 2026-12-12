@@ -1,0 +1,65 @@
+# Asset build & release. Every push/PR to main is verified; pushing a version
+# tag (vX.Y.Z matching package.json) additionally publishes the package to the
+# Azure Artifacts feed that consumption projects install from.
+
+trigger:
+  branches:
+    include:
+      - main
+  tags:
+    include:
+      - v*
+
+pr:
+  branches:
+    include:
+      - main
+
+stages:
+  - stage: Verify
+    displayName: Lint, typecheck, test, build
+    jobs:
+      - job: Verify
+        pool:
+          vmImage: ubuntu-latest
+        steps:
+          - task: NodeTool@0
+            inputs:
+              versionSpec: '20.x'
+            displayName: Use Node.js 20.x
+
+          - script: npm ci
+            displayName: Install dependencies
+
+          - script: npm run verify
+            displayName: Lint, typecheck, unit + integration tests
+
+          - script: npm run build && npm pack --dry-run
+            displayName: Build and check package contents
+
+  - stage: Publish
+    displayName: Publish to Azure Artifacts
+    dependsOn: Verify
+    condition: and(succeeded(), startsWith(variables['Build.SourceBranch'], 'refs/tags/v'))
+    jobs:
+      - job: Publish
+        pool:
+          vmImage: ubuntu-latest
+        steps:
+          - task: NodeTool@0
+            inputs:
+              versionSpec: '20.x'
+            displayName: Use Node.js 20.x
+
+          # TODO(confirm): the feed in .npmrc / package.json publishConfig must exist
+          # and this pipeline's build identity needs Contributor rights on it.
+          - task: npmAuthenticate@0
+            displayName: Authenticate to Azure Artifacts feed
+            inputs:
+              workingFile: .npmrc
+
+          - script: npm ci
+            displayName: Install dependencies
+
+          - script: npm publish
+            displayName: Publish @testleaf/pw-asset (prepack builds dist)

@@ -1,0 +1,81 @@
+# Entrypoint only — the job templates live in the testleaf-pw-asset repository
+# (pipelines/templates/*.yml@asset) so every consumption project runs the same
+# Validate / test / Finalize stages. Local runs use
+# RUN_CONTEXT=local via .env; this pipeline always sets RUN_CONTEXT=ci.
+
+trigger:
+  branches:
+    include:
+      - main
+
+pr:
+  branches:
+    include:
+      - main
+
+resources:
+  repositories:
+    # TODO(confirm): Azure Repos project/repo that hosts testleaf-pw-asset. Pin `ref` to
+    # the release tag matching the @testleaf/pw-asset version in package.json.
+    - repository: asset
+      type: git
+      name: TODO-PROJECT/testleaf-pw-asset
+      ref: refs/tags/v1.0.0
+
+parameters:
+  - name: environment
+    displayName: Target environment
+    type: string
+    default: dev
+    values:
+      - dev
+      - qa
+      - uat
+  - name: reportingMode
+    displayName: Reporting mode
+    type: string
+    default: file
+    values:
+      - file
+      - remote
+
+variables:
+  RUN_CONTEXT: ci
+  ENV: ${{ parameters.environment }}
+  REPORTING_MODE: ${{ parameters.reportingMode }}
+  # Shared across all jobs/stages so `.artifacts/<run>/` is unified for the
+  # whole pipeline run instead of one run-id per job (see @testleaf/pw-asset core/runtime).
+  RUN_ID: $(Build.BuildId)
+  # TODO(confirm): real app/Reporter Engine secrets must be supplied via a
+  # pipeline variable group or Azure Key Vault task, never committed. Wire a
+  # variable group named e.g. "leaftaps-pw-secrets" here once it exists:
+  # variables:
+  #   - group: leaftaps-pw-secrets
+
+stages:
+  - stage: Validate
+    displayName: Validate
+    jobs:
+      - template: pipelines/templates/validate.yml@asset
+
+  # Only web (UI) features exist today. When API or combined flow features are
+  # added, add an `api` matrix leg here and a TestExclusive stage using
+  # pipelines/templates/exclusive.yml@asset (both layers are already supported
+  # by the Playwright projects).
+  - stage: TestParallel
+    displayName: Web tests
+    dependsOn: Validate
+    jobs:
+      - template: pipelines/templates/parallel.yml@asset
+        parameters:
+          matrix:
+            web:
+              testCommand: 'npm run test:web'
+
+  - stage: Finalize
+    displayName: Merge reports & verify completeness
+    dependsOn:
+      - TestParallel
+    condition: always()
+    jobs:
+      - template: pipelines/templates/finalize.yml@asset

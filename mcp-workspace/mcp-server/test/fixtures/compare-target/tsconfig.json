@@ -1,0 +1,9 @@
+{
+  // JSONC on purpose: the index reads it with the compiler's config reader.
+  "compilerOptions": {
+    "paths": {
+      "@pages/*": ["./src/pages/*"],
+      "@fixtures/*": ["./src/fixtures/*"]
+    }
+  }
+}

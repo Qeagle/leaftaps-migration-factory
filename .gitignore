@@ -1,0 +1,31 @@
+# Dependencies and build output
+node_modules/
+dist/
+*.tgz
+!target/leaftaps-pw-framework/vendor/*.tgz
+
+# Run output from run_playwright / get_run (traces, videos, audit log)
+.runs/
+
+# Playwright and playwright-bdd output
+.features-gen/
+test-results/
+playwright-report/
+blob-report/
+cucumber-report/
+.artifacts/
+.auth/
+
+# Maven build output of the legacy suite
+legacy/target/
+
+# Secrets: copy .env.example to .env locally, never commit .env
+.env
+.env.local
+
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+*.log
+~$*

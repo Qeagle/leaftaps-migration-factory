@@ -1,0 +1,206 @@
+{
+  "config": {
+    "argv": [
+      "/usr/local/bin/node",
+      "/work/pw/node_modules/.bin/playwright",
+      "test",
+      "--project=chrome",
+      "--reporter=list,json,html",
+      "--output=/work/pw/out_flaky/artifacts",
+      "--retries=1",
+      "--grep=@tc-003(?![\\w-])"
+    ],
+    "configFile": "/work/pw/playwright.config.js",
+    "rootDir": "/work/pw/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/work/pw/out_flaky/artifacts",
+        "repeatEach": 1,
+        "retries": 1,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chrome",
+        "name": "chrome",
+        "testDir": "/work/pw/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "/work/pw/out_flaky/artifacts",
+        "repeatEach": 1,
+        "retries": 1,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "edge",
+        "name": "edge",
+        "testDir": "/work/pw/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/work/pw/out_flaky/artifacts",
+        "repeatEach": 1,
+        "retries": 1,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chrome",
+        "testDir": "/work/pw/tests",
+        "snapshotDir": "/work/pw/tests",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {},
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chrome"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ],
+      [
+        "html"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 4,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "a.spec.js",
+      "file": "a.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC003 flaky",
+          "ok": true,
+          "tags": [
+            "tc-003"
+          ],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chrome",
+              "projectName": "chrome",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 3,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at /work/pw/tests/a.spec.js:11:81",
+                    "location": {
+                      "file": "/work/pw/tests/a.spec.js",
+                      "column": 81,
+                      "line": 11
+                    },
+                    "snippet": "   9 | test('TC002 fails', { tag: '@tc-002' }, async () => { expect('a').toBe('b'); });\n  10 | let n = 0;\n> 11 | test('TC003 flaky', { tag: '@tc-003' }, async () => { n++; expect(info_retry()).toBe(true); });\n     |                                                                                 ^\n  12 | function info_retry() { return require('@playwright/test').test.info().retry > 0; }\n  13 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/work/pw/tests/a.spec.js",
+                        "column": 81,
+                        "line": 11
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n   9 | test('TC002 fails', { tag: '@tc-002' }, async () => { expect('a').toBe('b'); });\n  10 | let n = 0;\n> 11 | test('TC003 flaky', { tag: '@tc-003' }, async () => { n++; expect(info_retry()).toBe(true); });\n     |                                                                                 ^\n  12 | function info_retry() { return require('@playwright/test').test.info().retry > 0; }\n  13 |\n    at /work/pw/tests/a.spec.js:11:81"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T12:36:40.877Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/work/pw/out_flaky/artifacts/a-TC003-flaky-chrome/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/work/pw/tests/a.spec.js",
+                    "column": 81,
+                    "line": 11
+                  }
+                },
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 1,
+                  "startTime": "2026-12-05T12:36:41.090Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "flaky"
+            }
+          ],
+          "id": "2addc3c3aecfedb30c84-1e5fa1f4a52eef85288f",
+          "file": "a.spec.js",
+          "line": 11,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-05T12:36:40.681Z",
+    "duration": 443.269,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 1
+  }
+}

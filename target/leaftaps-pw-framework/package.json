@@ -1,0 +1,39 @@
+{
+  "name": "leaftaps-pw-framework",
+  "version": "0.1.0",
+  "private": true,
+  "description": "LeafTaps Playwright (TypeScript, BDD) target framework for the Selenium-to-Playwright migration lab — consumption project built on the @testleaf/pw-asset framework asset.",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "bdd:gen": "bddgen",
+    "test": "bddgen && playwright test",
+    "test:web": "bddgen && playwright test --grep @web",
+    "test:smoke": "bddgen && playwright test --grep @smoke",
+    "test:unit": "node --import tsx --test verification/unit/*.test.ts",
+    "steps:list": "bddgen export",
+    "report:merge": "pw-asset merge-reports",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "typecheck": "tsc --noEmit",
+    "preflight": "tsx tools/preflight.ts",
+    "check-test-metadata": "pw-asset check-test-metadata",
+    "replay-reporting": "pw-asset replay-reporting",
+    "assert-run-complete": "pw-asset assert-run-complete",
+    "benchmark": "pw-asset benchmark"
+  },
+  "dependencies": {
+    "@testleaf/pw-asset": "file:vendor/testleaf-pw-asset-1.0.0.tgz",
+    "dotenv": "^17.4.2",
+    "zod": "^4.6.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.63.0",
+    "@types/node": "^22.20.2",
+    "eslint": "^10.10.0",
+    "playwright-bdd": "^9.2.1",
+    "tsx": "^4.23.13",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.70.0"
+  }
+}

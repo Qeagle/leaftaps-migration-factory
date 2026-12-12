@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- Sequential on purpose: LeafTaps is a shared public instance and the legacy reporter is not safe for parallel classes -->
+<suite name="Regression Suite">
+	<listeners>
+		<listener class-name="events.TestNgListeners"></listener>
+	</listeners>
+	<test name="Leads">
+		<classes>
+			<class name="tests.TC001_CreateLead" />
+			<class name="tests.TC006_CreateLeadMandatoryFields" />
+			<class name="tests.TC007_CreateLeadAllFields" />
+			<class name="tests.TC008_CreateLeadMissingMandatoryField" />
+			<class name="tests.TC009_FindLeadByFirstName" />
+			<class name="tests.TC010_FindLeadByLeadId" />
+			<class name="tests.TC011_FindLeadByCompany" />
+			<class name="tests.TC012_FindLeadByPhone" />
+			<class name="tests.TC013_FindLeadByEmail" />
+			<class name="tests.TC014_EditLeadCompany" />
+			<class name="tests.TC015_EditLeadMultipleFields" />
+			<class name="tests.TC016_DuplicateLead" />
+			<class name="tests.TC017_DeleteLead" />
+			<class name="tests.TC018_MergeLeads" />
+			<class name="tests.TC019_ViewLeadFields" />
+		</classes>
+	</test> <!-- Leads -->
+</suite> <!-- Regression Suite -->

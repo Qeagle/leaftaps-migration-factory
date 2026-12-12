@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.tgz
+
+# Verification artifacts
+.artifacts/
+test-results/
+
+*.log
+.DS_Store

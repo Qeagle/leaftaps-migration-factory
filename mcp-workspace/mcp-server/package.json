@@ -1,0 +1,27 @@
+{
+  "name": "migration-factory-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Migration Factory MCP server: deterministic Selenium (Java) analysis for the LeafTaps Selenium-to-Playwright migration. Static analysis, scaffolding, Playwright runs and static equivalence checks.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "tsx src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test \"test/**/*.test.ts\"",
+    "inspect": "npx @modelcontextprotocol/inspector tsx src/index.ts",
+    "smoke": "tsx scripts/smoke.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "fflate": "^0.8.3",
+    "typescript": "^6.0.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "tsx": "^4.23.15"
+  }
+}

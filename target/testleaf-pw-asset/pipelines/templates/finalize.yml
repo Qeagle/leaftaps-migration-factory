@@ -1,0 +1,46 @@
+# Downloads every job's blob-report artifact and merges them offline into a
+# single HTML report — never re-runs tests, never re-emits remote reporting
+# events (the project's merge config excludes the live framework reporter).
+parameters:
+  - name: nodeVersion
+    type: string
+    default: '20.x'
+  - name: npmAuthenticate
+    type: boolean
+    default: false
+  - name: mergeConfig
+    type: string
+    default: 'playwright.merge.config.ts'
+
+jobs:
+  - job: Finalize
+    displayName: Merge reports & verify completeness
+    pool:
+      vmImage: ubuntu-latest
+    steps:
+      - template: steps/setup.yml
+        parameters:
+          nodeVersion: ${{ parameters.nodeVersion }}
+          npmAuthenticate: ${{ parameters.npmAuthenticate }}
+          browsers: ''
+
+      - task: DownloadPipelineArtifact@2
+        displayName: Download all blob reports
+        inputs:
+          patterns: 'blob-report-*/**'
+          path: '$(Pipeline.Workspace)/all-blob-reports'
+
+      - script: npx pw-asset merge-reports "$(Pipeline.Workspace)/all-blob-reports" --config ${{ parameters.mergeConfig }}
+        displayName: Merge blob reports into final HTML report
+
+      - task: PublishPipelineArtifact@1
+        displayName: Publish merged HTML report
+        inputs:
+          targetPath: 'playwright-report'
+          artifact: 'playwright-html-report'
+
+      # NOTE: assert-run-complete/reconcile-cleanup/replay-reporting assume a
+      # single `.artifacts/<run>/` tree on one machine. Across parallel Azure
+      # Pipelines agents, each job's `.artifacts` is a separate downloaded
+      # artifact — consolidate them into one `.artifacts/<run>/` tree here
+      # before running those tools if/when that reconciliation is needed in CI.

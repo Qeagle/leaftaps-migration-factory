@@ -1,0 +1,48 @@
+# Lint, typecheck, BDD generation, config/browser preflight, test-metadata
+# validation and unit tests. Fails fast before any browser test execution
+# spends CI minutes.
+parameters:
+  - name: nodeVersion
+    type: string
+    default: '20.x'
+  - name: npmAuthenticate
+    type: boolean
+    default: false
+  - name: browsers
+    type: string
+    default: 'chromium msedge'
+  - name: unitTestCommand
+    displayName: Unit test command ('' to skip)
+    type: string
+    default: 'npm run test:unit'
+
+jobs:
+  - job: Validate
+    displayName: Lint, typecheck, bddgen, preflight
+    pool:
+      vmImage: ubuntu-latest
+    steps:
+      - template: steps/setup.yml
+        parameters:
+          nodeVersion: ${{ parameters.nodeVersion }}
+          npmAuthenticate: ${{ parameters.npmAuthenticate }}
+          browsers: ${{ parameters.browsers }}
+
+      - script: npm run lint
+        displayName: Lint
+
+      - script: npx bddgen
+        displayName: Generate BDD tests (fails on undefined/ambiguous steps)
+
+      - script: npm run typecheck
+        displayName: Typecheck
+
+      - script: npm run preflight
+        displayName: Preflight (config/browser checks)
+
+      - script: npx pw-asset check-test-metadata --skip-bddgen
+        displayName: Validate test tags/execution classification
+
+      - ${{ if ne(parameters.unitTestCommand, '') }}:
+          - script: ${{ parameters.unitTestCommand }}
+            displayName: Unit tests

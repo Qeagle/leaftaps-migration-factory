@@ -1,0 +1,33 @@
+{
+  "extends": "@testleaf/pw-asset/tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": ".",
+    "noEmit": true,
+    "paths": {
+      "@domains/*": ["./src/domains/*"],
+      "@fixtures/*": ["./src/fixtures/*"],
+      "@workflows/*": ["./src/workflows/*"],
+      "@steps/*": ["./steps/*"],
+      "@config/*": ["./config/*"]
+    }
+  },
+  "include": [
+    "src",
+    "steps",
+    "config",
+    "tools",
+    "verification",
+    "playwright.config.ts",
+    "playwright.merge.config.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "vendor",
+    "dist",
+    ".artifacts",
+    ".features-gen",
+    "playwright-report",
+    "cucumber-report",
+    "test-results"
+  ]
+}
